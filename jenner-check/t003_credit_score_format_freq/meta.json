@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_credit_score_format_freq",
+  "source_file": "Banking_Customer_Churn_Analysis_Project.sas",
+  "source_blob_sha": "bfd0e76244ed7ea63dd6fd2dfec690ccba8c1818",
+  "source_commit": "60cc8c4d8124860aaf57a32b5ee5afb04adb365f",
+  "notes": "PROC FORMAT CREDITSCOREGRP plus formatted PROC FREQ (lines 410-423); copied unmodified. The hardcoded LIBNAME path is replaced in autoexec.sas by a local libname, with 60 mock rows (same columns as Bank_Churn_Data) built by a DATA step."
+}

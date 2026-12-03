@@ -1,0 +1,12 @@
+                                                       AGE GROUP                  03:39 Thursday, December 3, 2026     1
+
+                                                   The FREQ Procedure
+
+                                                                   Cumulative    Cumulative
+                            Age           Frequency     Percent     Frequency      Percent
+                            ---------------------------------------------------------------
+                            GenZ                10       16.67            10        16.67
+                            Millenials          13       21.67            23        38.33
+                            GenX                18       30.00            41        68.33
+                            Boomer              16       26.67            57        95.00
+                            Post War             3        5.00            60       100.00

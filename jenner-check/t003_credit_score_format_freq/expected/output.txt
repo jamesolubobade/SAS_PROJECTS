@@ -1,0 +1,12 @@
+                                                   CREDIT SCORE GROUP             03:39 Thursday, December 3, 2026     1
+
+                                                   The FREQ Procedure
+
+                                                                     Cumulative    Cumulative
+                          CreditScore       Frequency     Percent     Frequency      Percent
+                          -------------------------------------------------------------------
+                          PoorScore               19       31.67            19        31.67
+                          FairScore               14       23.33            33        55.00
+                          GoodScore               14       23.33            47        78.33
+                          VeryGoodScore            7       11.67            54        90.00
+                          ExcellentScore           6       10.00            60       100.00

@@ -1,0 +1,32 @@
+                                                   The Jenner System              03:39 Thursday, December 3, 2026     1
+
+                                                  The MEANS Procedure
+
+ Variable          N  N Miss       Minimum        Median       Maximum       Std Dev  Coeff of Variation     Lower 95%
+                                                                                                           CL for Mean
+ ---------------------------------------------------------------------------------------------------------------------
+ CreditScore      60       0        451.00        658.00        850.00        113.51               17.66        613.44
+ Age              60       0         19.00         46.00         79.00         17.01               36.81         41.82
+ Tenure           60       0          0.00          5.50         10.00          2.94               55.40          4.54
+ Balance          60       0          0.00      89430.64     208873.80      66834.21               82.13      64115.03
+ NumOfProducts    60       0          1.00          2.00          4.00          1.11               56.08          1.70
+ HasCrCard        60       0          0.00          1.00          1.00          0.50               88.19          0.44
+ IsActiveMember   60       0          0.00          1.00          1.00          0.50               94.33          0.40
+ EstimatedSalary  60       0      17620.70      89994.73     195769.06      55645.80               55.42      86024.70
+ Exited           60       0          0.00          0.00          1.00          0.50              115.32          0.30
+ ---------------------------------------------------------------------------------------------------------------------
+
+                                             Variable            Upper 95%
+                                                               CL for Mean
+                                             -----------------------------
+                                             CreditScore            672.09
+                                             Age                     50.61
+                                             Tenure                   6.06
+                                             Balance              98645.25
+                                             NumOfProducts            2.27
+                                             HasCrCard                0.70
+                                             IsActiveMember           0.66
+                                             EstimatedSalary     114774.37
+                                             Exited                   0.56
+                                             -----------------------------
+

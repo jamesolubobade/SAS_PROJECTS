@@ -1,0 +1,166 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* mock rows with the same columns as the Bank_Churn_Data table the script reads */
+5          libname project ".";
+NOTE: Library PROJECT assigned path=..
+6          data project.Bank_Churn_Data;
+7            infile datalines;
+8            input RowNumber CustomerId Surname :$12. CreditScore Geography :$8. Gender :$6. Age Tenure Balance NumOfProducts HasCrCard IsActiveMember EstimatedSalary Exited;
+9          datalines;
+70         ;
+71         run;
+NOTE: DATA PROJECT.BANK_CHURN_DATA
+
+NOTE: Processing inline DATALINES (60 lines)
+
+NOTE: The data set PROJECT.BANK_CHURN_DATA has 60 observations and 14 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+72
+73         data project.Bank_Churn_Data;
+74         set project.Bank_Churn_Data;
+75         length AGECAT $20;
+76         if Age <=25 then
+77         do;
+78         AGECAT = "GenZ";
+79         end;
+80         else if 26<= Age <= 41 then
+81         do;
+82         AGECAT = "Millenials";
+83         end;
+84         else if 42<= Age <= 57 then
+85         do;
+86         AGECAT = "GenX";
+87         end;
+88         else if 58<= Age <= 76 then
+89         do;
+90         AGECAT = "Boomer";
+91         end;
+92         else
+93         do;
+94         AGECAT= "Post War";
+95         end;
+96         data project.Bank_Churn_Data;
+NOTE: DATA PROJECT.BANK_CHURN_DATA
+
+
+NOTE: There were 60 observations read from the data set PROJECT.BANK_CHURN_DATA.
+NOTE: The data set PROJECT.BANK_CHURN_DATA has 60 observations and 15 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+97         set project.Bank_Churn_Data;
+98         length TENURECAT $20;
+99         if Tenure <=2 then
+100        do;
+101        TENURECAT = "GRP A";
+102        end;
+103        else if 2<= Tenure <= 4 then
+104        do;
+105        TENURECAT = "GRP B";
+106        end;
+107        else if 4<= Tenure <= 6 then
+108        do;
+109        TENURECAT = "GRP C";
+110        end;
+111        else if 6<= Tenure <= 8 then
+112        do;
+113        TENURECAT = "GRP D";
+114        end;
+115        else
+116        do;
+117        TENURECAT= "GRP E";
+118        end;
+119        data project.Bank_Churn_Data;
+NOTE: DATA PROJECT.BANK_CHURN_DATA
+
+
+NOTE: There were 60 observations read from the data set PROJECT.BANK_CHURN_DATA.
+NOTE: The data set PROJECT.BANK_CHURN_DATA has 60 observations and 16 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+120        set project.Bank_Churn_Data;
+121        length CREDITSCORECAT $20;
+122        if CreditScore <=579 then
+123        do;
+124        CREDITSCORECAT = "PoorScore";
+125        end;
+126        else if 580<= CreditScore <= 669 then
+127        do;
+128        CREDITSCORECAT = "FairScore";
+129        end;
+130        else if 670<= CreditScore <= 739 then
+131        do;
+132        CREDITSCORECAT = "GoodScore";
+133        end;
+134        else if 740<= CreditScore <= 799 then
+135        do;
+136        CREDITSCORECAT = "VeryGoodScore";
+137        end;
+138        else
+139        do;
+140        CREDITSCORECAT= "ExcellentScore";
+141        end;
+142        data project.Bank_Churn_Data;
+NOTE: DATA PROJECT.BANK_CHURN_DATA
+
+
+NOTE: There were 60 observations read from the data set PROJECT.BANK_CHURN_DATA.
+NOTE: The data set PROJECT.BANK_CHURN_DATA has 60 observations and 17 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+143        set project.Bank_Churn_Data;
+144        length ESTSALCAT $20;
+145        if EstimatedSalary <=50000 then
+146        do;
+147        ESTSALCAT = "SALARYGRP A";
+148        end;
+149        else if 50001<= EstimatedSalary <= 100000 then
+150        do;
+151        ESTSALCAT = "SALARYGRP B";
+152        end;
+153        else if 100001<= EstimatedSalary <= 150000 then
+154        do;
+155        ESTSALCAT = "SALARYGRP C";
+156        end;
+157        else if 150001<= EstimatedSalary <= 200000 then
+158        do;
+159        ESTSALCAT = "SALARYGRP D";
+160        end;
+161        TITLE "RUNNING A LOGISTICS REGRESSION MODEL WITH INTERACTIONS";
+162        PROC LOGISTIC DATA = project.Bank_Churn_Data plots(only) =(roc oddsratio);
+NOTE: DATA PROJECT.BANK_CHURN_DATA
+
+
+NOTE: There were 60 observations read from the data set PROJECT.BANK_CHURN_DATA.
+NOTE: The data set PROJECT.BANK_CHURN_DATA has 60 observations and 18 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+163        	CLASS CREDITSCORECAT (PARAM=REF REF='GoodScore')
+164                  Geography (PARAM=REF REF='Germany')
+165        		  Gender (PARAM=REF REF ="Female")
+166        		  AGECAT(PARAM =REF REF ="Boomer")
+167        		  TENURECAT(PARAM =REF REF ="GRP A")
+168        		  ESTSALCAT(PARAM =REF REF ="SALARYGRP C")  ;
+169        	MODEL Exited (EVENT="1") = CREDITSCORECAT Geography Gender AGECAT TENURECAT ESTSALCAT/ CLODDS =PL;
+170        	ODDSRATIO CREDITSCORECAT;
+171        	ODDSRATIO Geography;
+172            ODDSRATIO Gender;
+173        	ODDSRATIO AGECAT;
+174        	ODDSRATIO TENURECAT;
+175        	ODDSRATIO ESTSALCAT;
+176        RUN;QUIT;
+NOTE: PROC LOGISTIC data=PROJECT.BANK_CHURN_DATA
+
+NOTE: ODS plot written: ./ods_output/logistic_orplot.svg
+NOTE: ODS plot written: ./ods_output/logistic_roccurve.svg
+NOTE: PROC LOGISTIC ODS Graphics generated.
+177
+178
+179

@@ -1,0 +1,19 @@
+                                              FREQUENCY TABLE OF GEOGRAPHY        03:39 Thursday, December 3, 2026     1
+
+                                                   The FREQ Procedure
+
+                                                                   Cumulative    Cumulative
+                             Geography    Frequency     Percent     Frequency      Percent
+                             --------------------------------------------------------------
+                             France             19       31.67            19        31.67
+                             Germany            25       41.67            44        73.33
+                             Spain              16       26.67            60       100.00
+                                               FREQUENCY TABLE OF GENDER          03:39 Thursday, December 3, 2026     2
+
+                                                   The FREQ Procedure
+
+                                                                 Cumulative    Cumulative
+                              Gender    Frequency     Percent     Frequency      Percent
+                              -----------------------------------------------------------
+                              Female          32       53.33            32        53.33
+                              Male            28       46.67            60       100.00

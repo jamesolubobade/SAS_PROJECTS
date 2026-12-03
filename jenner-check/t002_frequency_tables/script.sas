@@ -1,0 +1,8 @@
+TITLE "FREQUENCY TABLE OF GEOGRAPHY";
+PROC FREQ DATA = project.Bank_Churn_Data;
+ TABLE Geography;
+RUN;
+TITLE "FREQUENCY TABLE OF GENDER";
+PROC FREQ DATA = project.Bank_Churn_Data;
+ TABLE Gender;
+RUN;

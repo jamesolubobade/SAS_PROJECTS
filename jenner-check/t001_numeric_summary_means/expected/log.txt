@@ -1,0 +1,27 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* mock rows with the same columns as the Bank_Churn_Data table the script reads */
+5          libname project ".";
+NOTE: Library PROJECT assigned path=..
+6          data project.Bank_Churn_Data;
+7            infile datalines;
+8            input RowNumber CustomerId Surname :$12. CreditScore Geography :$8. Gender :$6. Age Tenure Balance NumOfProducts HasCrCard IsActiveMember EstimatedSalary Exited;
+9          datalines;
+70         ;
+71         run;
+NOTE: DATA PROJECT.BANK_CHURN_DATA
+
+NOTE: Processing inline DATALINES (60 lines)
+
+NOTE: The data set PROJECT.BANK_CHURN_DATA has 60 observations and 14 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+72
+73         PROC MEANS DATA = project.Bank_Churn_Data MAXDEC=2 N NMISS MIN MEDIAN MAX STD CV CLM;
+74         VAR CreditScore Age Tenure Balance NumOfProducts HasCrCard IsActiveMember EstimatedSalary Exited;
+75         RUN;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.

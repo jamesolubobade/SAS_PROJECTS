@@ -1,0 +1,185 @@
+                                 RUNNING A LOGISTICS REGRESSION MODEL WITH INTERACTIONS                                1
+                                                                                  03:39 Thursday, December 3, 2026
+
+                                                 The LOGISTIC Procedure
+                                                   Model Information                 
+
+                                   Data Set                   PROJECT.BANK_CHURN_DATA
+                                   Response Variable          Exited                 
+                                   Number of Response Levels  2                      
+                                   Model                      binary logit           
+                                   Optimization Technique     Fisher's scoring       
+
+                                         Number of Observations Read        60
+                                         Number of Observations Used        60
+
+                                                    Response Profile            
+                                           Probability modeled is Exited='1'    
+
+                                        Ordered Value  Exited    Total Frequency
+                                        -------------  --------  ---------------
+                                                    1  0                      34
+                                                    2  1                      26
+
+                                                Class Level Information                        
+
+                                                                    Design Variables
+                         Class           Value                                                 
+                         --------------  --------------  --------  --------  --------  --------
+                         CREDITSCORECAT  ExcellentScore         1         0         0         0
+                                         FairScore              0         1         0         0
+                                         GoodScore              0         0         0         0
+                                         PoorScore              0         0         1         0
+                                         VeryGoodScore          0         0         0         1
+                         Geography       France                 1         0                    
+                                         Germany                0         0                    
+                                         Spain                  0         1                    
+                         Gender          Female                 0                              
+                                         Male                   1                              
+                         AGECAT          Boomer                 0         0         0         0
+                                         GenX                   1         0         0         0
+                                         GenZ                   0         1         0         0
+                                         Millenials             0         0         1         0
+                                         Post War               0         0         0         1
+                         TENURECAT       GRP A                  0         0         0         0
+                                         GRP B                  1         0         0         0
+                                         GRP C                  0         1         0         0
+                                         GRP D                  0         0         1         0
+                                         GRP E                  0         0         0         1
+                         ESTSALCAT       SALARYGRP A            1         0         0          
+                                         SALARYGRP B            0         1         0          
+                                         SALARYGRP C            0         0         0          
+                                         SALARYGRP D            0         0         1          
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                 Model Fit Statistics                
+
+                                  Criterion  Intercept Only  Intercept and Covariates
+                                  ---------  --------------  ------------------------
+                                  AIC                84.108                    82.296
+                                  SC                 86.202                   122.088
+                                  -2 Log L           82.108                    44.296
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio     37.8122        18      0.0041
+                                   Score                28.8057        18      0.0508
+                                   Wald                 15.9763        18      0.5942
+
+                                              Type 3 Analysis of Effects              
+
+                                 Effect                DF  Wald Chi-Square  Pr > ChiSq
+                                 --------------  --------  ---------------  ----------
+                                 CREDITSCORECAT         4           4.5848      0.3326
+                                 Geography              2           2.0906      0.3516
+                                 Gender                 1           1.7357      0.1877
+                                 AGECAT                 4           7.9213      0.0945
+                                 TENURECAT              4          10.4262      0.0338
+                                 ESTSALCAT              3           6.6957      0.0823
+
+                                       Analysis of Maximum Likelihood Estimates                            
+
+            Parameter                             DF  Estimate  Standard Error  Wald Chi-Square  Pr > ChiSq
+            --------------  --------------  --------  --------  --------------  ---------------  ----------
+            Intercept                              1   -3.7815          1.8354           4.2449      0.0394
+            CREDITSCORECAT  ExcellentScore         1   -0.8103          1.9707           0.1691      0.6809
+            CREDITSCORECAT  FairScore              1    0.8102          1.4695           0.3040      0.5814
+            CREDITSCORECAT  PoorScore              1    0.7760          1.2127           0.4095      0.5222
+            CREDITSCORECAT  VeryGoodScore          1    5.1620          2.5276           4.1707      0.0411
+            Geography       France                 1    1.0463          1.2121           0.7452      0.3880
+            Geography       Spain                  1   -0.8658          1.2956           0.4466      0.5040
+            Gender          Male                   1    1.4714          1.1168           1.7357      0.1877
+            AGECAT          GenX                   1   -1.7080          1.2379           1.9036      0.1677
+            AGECAT          GenZ                   1   -1.9350          1.4177           1.8629      0.1723
+            AGECAT          Millenials             1   -5.0685          1.8345           7.6337      0.0057
+            AGECAT          Post War               1   -6.0253          2.9264           4.2393      0.0395
+            TENURECAT       GRP B                  1    4.7632          1.6250           8.5917      0.0034
+            TENURECAT       GRP C                  1    4.7000          1.6309           8.3050      0.0040
+            TENURECAT       GRP D                  1    3.8466          1.6277           5.5848      0.0181
+            TENURECAT       GRP E                  1    3.4793          1.6192           4.6170      0.0317
+            ESTSALCAT       SALARYGRP A            1   -1.5950          1.3302           1.4377      0.2305
+            ESTSALCAT       SALARYGRP B            1    2.1618          1.3626           2.5173      0.1126
+            ESTSALCAT       SALARYGRP D            1    0.0619          1.2309           0.0025      0.9599
+
+                                                  Odds Ratio Estimates                                 
+
+                                                                             95% Wald Confidence Limits
+                 Effect                                      Point Estimate                            
+                 ------------------------------------------  --------------  ------------  ------------
+                 CREDITSCORECAT ExcellentScore vs GoodScore           0.445         0.005        17.417
+                 CREDITSCORECAT FairScore vs GoodScore                2.248         0.130        52.190
+                 CREDITSCORECAT PoorScore vs GoodScore                2.173         0.194        27.088
+                 CREDITSCORECAT VeryGoodScore vs GoodScore          174.505         2.595      >999.999
+                 Geography France vs Germany                          2.847         0.266        36.901
+                 Geography Spain vs Germany                           0.421         0.026         5.259
+                 Gender Male vs Female                                4.355         0.579        53.381
+                 AGECAT GenX vs Boomer                                0.181         0.012         1.872
+                 AGECAT GenZ vs Boomer                                0.144         0.007         2.220
+                 AGECAT Millenials vs Boomer                          0.006        <0.001         0.133
+                 AGECAT Post War vs Boomer                            0.002        <0.001         0.431
+                 TENURECAT GRP B vs GRP A                           117.116         7.076      >999.999
+                 TENURECAT GRP C vs GRP A                           109.947         6.390      >999.999
+                 TENURECAT GRP D vs GRP A                            46.833         2.775      >999.999
+                 TENURECAT GRP E vs GRP A                            32.437         1.845      >999.999
+                 ESTSALCAT SALARYGRP A vs SALARYGRP C                 0.203         0.010         2.346
+                 ESTSALCAT SALARYGRP B vs SALARYGRP C                 8.687         0.747       193.557
+                 ESTSALCAT SALARYGRP D vs SALARYGRP C                 1.064         0.097        14.047
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant      92.0  Somers' D     0.839
+                             Percent Discordant       8.0  Gamma         0.839
+                             Percent Tied             0.0  Tau-a         0.419
+                             Pairs                    884  c             0.920
+
+                                  Odds Ratio Estimates and Wald Confidence Intervals               
+
+                                                                              95% Confidence Limits
+                    Odds Ratio                                      Estimate                       
+                    ----------------------------------------------  --------  ----------  ---------
+                    CREDITSCORECAT ExcellentScore vs FairScore         0.198       0.003     12.300
+                    CREDITSCORECAT ExcellentScore vs PoorScore         0.205       0.007      6.223
+                    CREDITSCORECAT ExcellentScore vs VeryGoodScore     0.003      <0.001      1.353
+                    CREDITSCORECAT ExcellentScore vs GoodScore         0.445       0.009     21.161
+                    CREDITSCORECAT FairScore vs PoorScore              1.035       0.073     14.657
+                    CREDITSCORECAT FairScore vs VeryGoodScore          0.013      <0.001      1.362
+                    CREDITSCORECAT FairScore vs GoodScore              2.248       0.126     40.059
+                    CREDITSCORECAT PoorScore vs VeryGoodScore          0.012      <0.001      1.698
+                    CREDITSCORECAT PoorScore vs GoodScore              2.173       0.202     23.402
+                    CREDITSCORECAT VeryGoodScore vs GoodScore        174.505       1.231   >999.999
+                    Geography France vs Spain                          6.768       0.495     92.504
+                    Geography France vs Germany                        2.847       0.265     30.629
+                    Geography Spain vs Germany                         0.421       0.033      5.331
+                    Gender Male vs Female                              4.355       0.488     38.877
+                    AGECAT GenX vs GenZ                                1.255       0.094     16.840
+                    AGECAT GenX vs Millenials                         28.805       1.033    803.494
+                    AGECAT GenX vs Post War                           74.990       0.278   >999.999
+                    AGECAT GenX vs Boomer                              0.181       0.016      2.051
+                    AGECAT GenZ vs Millenials                         22.955       0.844    624.505
+                    AGECAT GenZ vs Post War                           59.759       0.280   >999.999
+                    AGECAT GenZ vs Boomer                              0.144       0.009      2.325
+                    AGECAT Millenials vs Post War                      2.603       0.027    254.695
+                    AGECAT Millenials vs Boomer                        0.006      <0.001      0.229
+                    AGECAT Post War vs Boomer                          0.002      <0.001      0.748
+                    TENURECAT GRP B vs GRP C                           1.065       0.088     12.824
+                    TENURECAT GRP B vs GRP D                           2.501       0.116     53.728
+                    TENURECAT GRP B vs GRP E                           3.611       0.235     55.403
+                    TENURECAT GRP B vs GRP A                         117.116       4.846   >999.999
+                    TENURECAT GRP C vs GRP D                           2.348       0.121     45.439
+                    TENURECAT GRP C vs GRP E                           3.390       0.259     44.296
+                    TENURECAT GRP C vs GRP A                         109.947       4.497   >999.999
+                    TENURECAT GRP D vs GRP E                           1.444       0.089     23.447
+                    TENURECAT GRP D vs GRP A                          46.833       1.928   >999.999
+                    TENURECAT GRP E vs GRP A                          32.437       1.357    775.062
+                    ESTSALCAT SALARYGRP A vs SALARYGRP B               0.023       0.001      0.406
+                    ESTSALCAT SALARYGRP A vs SALARYGRP D               0.191       0.013      2.709
+                    ESTSALCAT SALARYGRP A vs SALARYGRP C               0.203       0.015      2.752
+                    ESTSALCAT SALARYGRP B vs SALARYGRP D               8.166       0.476    140.109
+                    ESTSALCAT SALARYGRP B vs SALARYGRP C               8.687       0.601    125.508
+                    ESTSALCAT SALARYGRP D vs SALARYGRP C               1.064       0.095     11.875
+
